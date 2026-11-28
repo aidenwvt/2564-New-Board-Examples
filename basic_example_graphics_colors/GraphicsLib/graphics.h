@@ -162,6 +162,14 @@ void Graphics_DrawLineH(uint16_t x1, uint16_t x2, uint16_t y, uint16_t color);
 
 void Graphics_DrawLineV(uint16_t x, uint16_t y1, uint16_t y2, uint16_t color);
 
+void Graphics_DrawRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t color);
+
+void Graphics_FillRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t color);
+
+void Graphics_DrawCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color);
+
+void Graphics_FillCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color);
+
 void Graphics_DrawChar(uint16_t x, uint16_t y, char character, uint16_t color);
 
 void Graphics_DrawString(uint16_t x, uint16_t y, const char *string, uint16_t color);

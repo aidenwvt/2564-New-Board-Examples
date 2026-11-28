@@ -79,6 +79,68 @@ void Graphics_DrawLineV(uint16_t x, uint16_t y1, uint16_t y2, uint16_t color)
     LCD_EndWrite();
 }
 
+static void Graphics_SpanH(int x1, int x2, int y, uint16_t color)
+{
+    if (y < 0 || y > 127 || x2 < 0 || x1 > 127) return;
+    Graphics_DrawLineH(x1 < 0 ? 0 : x1, x2, y, color);
+}
+
+void Graphics_DrawRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t color)
+{
+    Graphics_DrawLineH(x1, x2, y1, color);
+    Graphics_DrawLineH(x1, x2, y2, color);
+    Graphics_DrawLineV(x1, y1, y2, color);
+    Graphics_DrawLineV(x2, y1, y2, color);
+}
+
+void Graphics_FillRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t color)
+{
+    uint16_t temp;
+    uint32_t i, n;
+
+    if (x1 > x2) { temp = x1; x1 = x2; x2 = temp; }
+    if (y1 > y2) { temp = y1; y1 = y2; y2 = temp; }
+    if (x1 >= 128 || y1 >= 128) return;
+    if (x2 >= 128) x2 = 127;
+    if (y2 >= 128) y2 = 127;
+
+    n = (uint32_t)(x2 - x1 + 1) * (y2 - y1 + 1);
+    LCD_SetAddressWindow(x1, y1, x2, y2);
+    LCD_StartWrite();
+    for (i = 0; i < n; i++) LCD_WritePixel(color);
+    LCD_EndWrite();
+}
+
+void Graphics_DrawCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color)
+{
+    int a = 0, b = radius, d = 3 - 2 * (int)radius;
+
+    while (a <= b)
+    {
+        Graphics_DrawPixel(x + a, y + b, color); Graphics_DrawPixel(x - a, y + b, color);
+        Graphics_DrawPixel(x + a, y - b, color); Graphics_DrawPixel(x - a, y - b, color);
+        Graphics_DrawPixel(x + b, y + a, color); Graphics_DrawPixel(x - b, y + a, color);
+        Graphics_DrawPixel(x + b, y - a, color); Graphics_DrawPixel(x - b, y - a, color);
+        if (d < 0) d += 4 * a + 6; else { d += 4 * (a - b) + 10; b--; }
+        a++;
+    }
+}
+
+void Graphics_FillCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color)
+{
+    int a = 0, b = radius, d = 3 - 2 * (int)radius;
+
+    while (a <= b)
+    {
+        Graphics_SpanH(x - b, x + b, y + a, color);
+        Graphics_SpanH(x - b, x + b, y - a, color);
+        Graphics_SpanH(x - a, x + a, y + b, color);
+        Graphics_SpanH(x - a, x + a, y - b, color);
+        if (d < 0) d += 4 * a + 6; else { d += 4 * (a - b) + 10; b--; }
+        a++;
+    }
+}
+
 void Graphics_FillScreen(uint16_t color)
 {
     uint32_t i;
