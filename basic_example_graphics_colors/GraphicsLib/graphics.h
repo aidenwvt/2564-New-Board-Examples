@@ -12,147 +12,178 @@
 #define GRAPHICS_YELLOW  0xFFE0
 #define GRAPHICS_WHITE   0xFFFF
 
-static const uint8_t font5x7[128][5] =
+#define GRAPHICS_FONT_FMT_UNCOMPRESSED 0x00
+#define GRAPHICS_FONT_FMT_PIXEL_RLE    0x01
+#define FONT_FMT_UNCOMPRESSED          GRAPHICS_FONT_FMT_UNCOMPRESSED
+#define FONT_FMT_PIXEL_RLE             GRAPHICS_FONT_FMT_PIXEL_RLE
+
+typedef struct Graphics_Font
 {
-    /*   0 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   1 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   2 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   3 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   4 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   5 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   6 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   7 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   8 */ {0x00,0x00,0x00,0x00,0x00},
-    /*   9 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  10 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  11 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  12 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  13 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  14 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  15 */ {0x00,0x00,0x00,0x00,0x00},
+    uint8_t format;
+    uint8_t maxWidth;
+    uint8_t height;
+    uint8_t baseline;
+    uint16_t offset[96];
+    const uint8_t *data;
+} Graphics_Font;
 
-    /*  16 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  17 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  18 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  19 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  20 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  21 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  22 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  23 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  24 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  25 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  26 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  27 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  28 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  29 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  30 */ {0x00,0x00,0x00,0x00,0x00},
-    /*  31 */ {0x00,0x00,0x00,0x00,0x00},
+extern const Graphics_Font g_sFontCm12;
+extern const Graphics_Font g_sFontCm12b;
+extern const Graphics_Font g_sFontCm12i;
+extern const Graphics_Font g_sFontCm14;
+extern const Graphics_Font g_sFontCm14b;
+extern const Graphics_Font g_sFontCm14i;
+extern const Graphics_Font g_sFontCm16;
+extern const Graphics_Font g_sFontCm16b;
+extern const Graphics_Font g_sFontCm16i;
+extern const Graphics_Font g_sFontCm18;
+extern const Graphics_Font g_sFontCm18b;
+extern const Graphics_Font g_sFontCm18i;
+extern const Graphics_Font g_sFontCm20;
+extern const Graphics_Font g_sFontCm20b;
+extern const Graphics_Font g_sFontCm20i;
+extern const Graphics_Font g_sFontCm22;
+extern const Graphics_Font g_sFontCm22b;
+extern const Graphics_Font g_sFontCm22i;
+extern const Graphics_Font g_sFontCm24;
+extern const Graphics_Font g_sFontCm24b;
+extern const Graphics_Font g_sFontCm24i;
+extern const Graphics_Font g_sFontCm26;
+extern const Graphics_Font g_sFontCm26b;
+extern const Graphics_Font g_sFontCm26i;
+extern const Graphics_Font g_sFontCm28;
+extern const Graphics_Font g_sFontCm28b;
+extern const Graphics_Font g_sFontCm28i;
+extern const Graphics_Font g_sFontCm30;
+extern const Graphics_Font g_sFontCm30b;
+extern const Graphics_Font g_sFontCm30i;
+extern const Graphics_Font g_sFontCm32;
+extern const Graphics_Font g_sFontCm32b;
+extern const Graphics_Font g_sFontCm32i;
+extern const Graphics_Font g_sFontCm34;
+extern const Graphics_Font g_sFontCm34b;
+extern const Graphics_Font g_sFontCm34i;
+extern const Graphics_Font g_sFontCm36;
+extern const Graphics_Font g_sFontCm36b;
+extern const Graphics_Font g_sFontCm36i;
+extern const Graphics_Font g_sFontCm38;
+extern const Graphics_Font g_sFontCm38b;
+extern const Graphics_Font g_sFontCm38i;
+extern const Graphics_Font g_sFontCm40;
+extern const Graphics_Font g_sFontCm40b;
+extern const Graphics_Font g_sFontCm40i;
+extern const Graphics_Font g_sFontCm42;
+extern const Graphics_Font g_sFontCm42b;
+extern const Graphics_Font g_sFontCm42i;
+extern const Graphics_Font g_sFontCm44;
+extern const Graphics_Font g_sFontCm44b;
+extern const Graphics_Font g_sFontCm44i;
+extern const Graphics_Font g_sFontCm46;
+extern const Graphics_Font g_sFontCm46b;
+extern const Graphics_Font g_sFontCm46i;
+extern const Graphics_Font g_sFontCm48;
+extern const Graphics_Font g_sFontCm48b;
+extern const Graphics_Font g_sFontCm48i;
 
-    /*  32 ' ' */ {0x00,0x00,0x00,0x00,0x00},
-    /*  33 '!' */ {0x00,0x00,0x5F,0x00,0x00},
-    /*  34 '"' */ {0x00,0x07,0x00,0x07,0x00},
-    /*  35 '#' */ {0x14,0x7F,0x14,0x7F,0x14},
-    /*  36 '$' */ {0x24,0x2A,0x7F,0x2A,0x12},
-    /*  37 '%' */ {0x23,0x13,0x08,0x64,0x62},
-    /*  38 '&' */ {0x36,0x49,0x55,0x22,0x50},
-    /*  39 ''' */ {0x00,0x05,0x03,0x00,0x00},
-    /*  40 '(' */ {0x00,0x1C,0x22,0x41,0x00},
-    /*  41 ')' */ {0x00,0x41,0x22,0x1C,0x00},
-    /*  42 '*' */ {0x14,0x08,0x3E,0x08,0x14},
-    /*  43 '+' */ {0x08,0x08,0x3E,0x08,0x08},
-    /*  44 ',' */ {0x00,0x50,0x30,0x00,0x00},
-    /*  45 '-' */ {0x08,0x08,0x08,0x08,0x08},
-    /*  46 '.' */ {0x00,0x60,0x60,0x00,0x00},
-    /*  47 '/' */ {0x20,0x10,0x08,0x04,0x02},
+extern const Graphics_Font g_sFontCmsc12;
+extern const Graphics_Font g_sFontCmsc14;
+extern const Graphics_Font g_sFontCmsc16;
+extern const Graphics_Font g_sFontCmsc18;
+extern const Graphics_Font g_sFontCmsc20;
+extern const Graphics_Font g_sFontCmsc22;
+extern const Graphics_Font g_sFontCmsc24;
+extern const Graphics_Font g_sFontCmsc26;
+extern const Graphics_Font g_sFontCmsc28;
+extern const Graphics_Font g_sFontCmsc30;
+extern const Graphics_Font g_sFontCmsc32;
+extern const Graphics_Font g_sFontCmsc34;
+extern const Graphics_Font g_sFontCmsc36;
+extern const Graphics_Font g_sFontCmsc38;
+extern const Graphics_Font g_sFontCmsc40;
+extern const Graphics_Font g_sFontCmsc42;
+extern const Graphics_Font g_sFontCmsc44;
+extern const Graphics_Font g_sFontCmsc46;
+extern const Graphics_Font g_sFontCmsc48;
 
-    /*  48 '0' */ {0x3E,0x51,0x49,0x45,0x3E},
-    /*  49 '1' */ {0x00,0x42,0x7F,0x40,0x00},
-    /*  50 '2' */ {0x42,0x61,0x51,0x49,0x46},
-    /*  51 '3' */ {0x21,0x41,0x45,0x4B,0x31},
-    /*  52 '4' */ {0x18,0x14,0x12,0x7F,0x10},
-    /*  53 '5' */ {0x27,0x45,0x45,0x45,0x39},
-    /*  54 '6' */ {0x3C,0x4A,0x49,0x49,0x30},
-    /*  55 '7' */ {0x01,0x71,0x09,0x05,0x03},
-    /*  56 '8' */ {0x36,0x49,0x49,0x49,0x36},
-    /*  57 '9' */ {0x06,0x49,0x49,0x29,0x1E},
+extern const Graphics_Font g_sFontCmss12;
+extern const Graphics_Font g_sFontCmss12b;
+extern const Graphics_Font g_sFontCmss12i;
+extern const Graphics_Font g_sFontCmss14;
+extern const Graphics_Font g_sFontCmss14b;
+extern const Graphics_Font g_sFontCmss14i;
+extern const Graphics_Font g_sFontCmss16;
+extern const Graphics_Font g_sFontCmss16b;
+extern const Graphics_Font g_sFontCmss16i;
+extern const Graphics_Font g_sFontCmss18;
+extern const Graphics_Font g_sFontCmss18b;
+extern const Graphics_Font g_sFontCmss18i;
+extern const Graphics_Font g_sFontCmss20;
+extern const Graphics_Font g_sFontCmss20b;
+extern const Graphics_Font g_sFontCmss20i;
+extern const Graphics_Font g_sFontCmss22;
+extern const Graphics_Font g_sFontCmss22b;
+extern const Graphics_Font g_sFontCmss22i;
+extern const Graphics_Font g_sFontCmss24;
+extern const Graphics_Font g_sFontCmss24b;
+extern const Graphics_Font g_sFontCmss24i;
+extern const Graphics_Font g_sFontCmss26;
+extern const Graphics_Font g_sFontCmss26b;
+extern const Graphics_Font g_sFontCmss26i;
+extern const Graphics_Font g_sFontCmss28;
+extern const Graphics_Font g_sFontCmss28b;
+extern const Graphics_Font g_sFontCmss28i;
+extern const Graphics_Font g_sFontCmss30;
+extern const Graphics_Font g_sFontCmss30b;
+extern const Graphics_Font g_sFontCmss30i;
+extern const Graphics_Font g_sFontCmss32;
+extern const Graphics_Font g_sFontCmss32b;
+extern const Graphics_Font g_sFontCmss32i;
+extern const Graphics_Font g_sFontCmss34;
+extern const Graphics_Font g_sFontCmss34b;
+extern const Graphics_Font g_sFontCmss34i;
+extern const Graphics_Font g_sFontCmss36;
+extern const Graphics_Font g_sFontCmss36b;
+extern const Graphics_Font g_sFontCmss36i;
+extern const Graphics_Font g_sFontCmss38;
+extern const Graphics_Font g_sFontCmss38b;
+extern const Graphics_Font g_sFontCmss38i;
+extern const Graphics_Font g_sFontCmss40;
+extern const Graphics_Font g_sFontCmss40b;
+extern const Graphics_Font g_sFontCmss40i;
+extern const Graphics_Font g_sFontCmss42;
+extern const Graphics_Font g_sFontCmss42b;
+extern const Graphics_Font g_sFontCmss42i;
+extern const Graphics_Font g_sFontCmss44;
+extern const Graphics_Font g_sFontCmss44b;
+extern const Graphics_Font g_sFontCmss44i;
+extern const Graphics_Font g_sFontCmss46;
+extern const Graphics_Font g_sFontCmss46b;
+extern const Graphics_Font g_sFontCmss46i;
+extern const Graphics_Font g_sFontCmss48;
+extern const Graphics_Font g_sFontCmss48b;
+extern const Graphics_Font g_sFontCmss48i;
 
-    /*  58 ':' */ {0x00,0x36,0x36,0x00,0x00},
-    /*  59 ';' */ {0x00,0x56,0x36,0x00,0x00},
-    /*  60 '<' */ {0x08,0x14,0x22,0x41,0x00},
-    /*  61 '=' */ {0x14,0x14,0x14,0x14,0x14},
-    /*  62 '>' */ {0x41,0x22,0x14,0x08,0x00},
-    /*  63 '?' */ {0x02,0x01,0x51,0x09,0x06},
-    /*  64 '@' */ {0x3E,0x41,0x5D,0x55,0x1E},
+extern const Graphics_Font g_sFontCmtt12;
+extern const Graphics_Font g_sFontCmtt14;
+extern const Graphics_Font g_sFontCmtt16;
+extern const Graphics_Font g_sFontCmtt18;
+extern const Graphics_Font g_sFontCmtt20;
+extern const Graphics_Font g_sFontCmtt22;
+extern const Graphics_Font g_sFontCmtt24;
+extern const Graphics_Font g_sFontCmtt26;
+extern const Graphics_Font g_sFontCmtt28;
+extern const Graphics_Font g_sFontCmtt30;
+extern const Graphics_Font g_sFontCmtt32;
+extern const Graphics_Font g_sFontCmtt34;
+extern const Graphics_Font g_sFontCmtt36;
+extern const Graphics_Font g_sFontCmtt38;
+extern const Graphics_Font g_sFontCmtt40;
+extern const Graphics_Font g_sFontCmtt42;
+extern const Graphics_Font g_sFontCmtt44;
+extern const Graphics_Font g_sFontCmtt46;
+extern const Graphics_Font g_sFontCmtt48;
 
-    /*  65 'A' */ {0x7E,0x11,0x11,0x11,0x7E},
-    /*  66 'B' */ {0x7F,0x49,0x49,0x49,0x36},
-    /*  67 'C' */ {0x3E,0x41,0x41,0x41,0x22},
-    /*  68 'D' */ {0x7F,0x41,0x41,0x22,0x1C},
-    /*  69 'E' */ {0x7F,0x49,0x49,0x49,0x41},
-    /*  70 'F' */ {0x7F,0x09,0x09,0x09,0x01},
-    /*  71 'G' */ {0x3E,0x41,0x49,0x49,0x7A},
-    /*  72 'H' */ {0x7F,0x08,0x08,0x08,0x7F},
-    /*  73 'I' */ {0x00,0x41,0x7F,0x41,0x00},
-    /*  74 'J' */ {0x20,0x40,0x41,0x3F,0x01},
-    /*  75 'K' */ {0x7F,0x08,0x14,0x22,0x41},
-    /*  76 'L' */ {0x7F,0x40,0x40,0x40,0x40},
-    /*  77 'M' */ {0x7F,0x02,0x0C,0x02,0x7F},
-    /*  78 'N' */ {0x7F,0x04,0x08,0x10,0x7F},
-    /*  79 'O' */ {0x3E,0x41,0x41,0x41,0x3E},
-    /*  80 'P' */ {0x7F,0x09,0x09,0x09,0x06},
-    /*  81 'Q' */ {0x3E,0x41,0x51,0x21,0x5E},
-    /*  82 'R' */ {0x7F,0x09,0x19,0x29,0x46},
-    /*  83 'S' */ {0x46,0x49,0x49,0x49,0x31},
-    /*  84 'T' */ {0x01,0x01,0x7F,0x01,0x01},
-    /*  85 'U' */ {0x3F,0x40,0x40,0x40,0x3F},
-    /*  86 'V' */ {0x1F,0x20,0x40,0x20,0x1F},
-    /*  87 'W' */ {0x3F,0x40,0x38,0x40,0x3F},
-    /*  88 'X' */ {0x63,0x14,0x08,0x14,0x63},
-    /*  89 'Y' */ {0x07,0x08,0x70,0x08,0x07},
-    /*  90 'Z' */ {0x61,0x51,0x49,0x45,0x43},
-
-    /*  91 '[' */ {0x00,0x7F,0x41,0x41,0x00},
-    /*  92 '\' */ {0x02,0x04,0x08,0x10,0x20},
-    /*  93 ']' */ {0x00,0x41,0x41,0x7F,0x00},
-    /*  94 '^' */ {0x04,0x02,0x01,0x02,0x04},
-    /*  95 '_' */ {0x40,0x40,0x40,0x40,0x40},
-    /*  96 '`' */ {0x00,0x01,0x02,0x00,0x00},
-
-    /*  97 'a' */ {0x20,0x54,0x54,0x54,0x78},
-    /*  98 'b' */ {0x7F,0x48,0x44,0x44,0x38},
-    /*  99 'c' */ {0x38,0x44,0x44,0x44,0x20},
-    /* 100 'd' */ {0x38,0x44,0x44,0x48,0x7F},
-    /* 101 'e' */ {0x38,0x54,0x54,0x54,0x18},
-    /* 102 'f' */ {0x08,0x7E,0x09,0x01,0x02},
-    /* 103 'g' */ {0x0C,0x52,0x52,0x52,0x3E},
-    /* 104 'h' */ {0x7F,0x08,0x04,0x04,0x78},
-    /* 105 'i' */ {0x00,0x44,0x7D,0x40,0x00},
-    /* 106 'j' */ {0x20,0x40,0x44,0x3D,0x00},
-    /* 107 'k' */ {0x7F,0x10,0x28,0x44,0x00},
-    /* 108 'l' */ {0x00,0x41,0x7F,0x40,0x00},
-    /* 109 'm' */ {0x7C,0x04,0x18,0x04,0x78},
-    /* 110 'n' */ {0x7C,0x08,0x04,0x04,0x78},
-    /* 111 'o' */ {0x38,0x44,0x44,0x44,0x38},
-    /* 112 'p' */ {0x7C,0x14,0x14,0x14,0x08},
-    /* 113 'q' */ {0x08,0x14,0x14,0x18,0x7C},
-    /* 114 'r' */ {0x7C,0x08,0x04,0x04,0x08},
-    /* 115 's' */ {0x48,0x54,0x54,0x54,0x20},
-    /* 116 't' */ {0x04,0x3F,0x44,0x40,0x20},
-    /* 117 'u' */ {0x3C,0x40,0x40,0x20,0x7C},
-    /* 118 'v' */ {0x1C,0x20,0x40,0x20,0x1C},
-    /* 119 'w' */ {0x3C,0x40,0x30,0x40,0x3C},
-    /* 120 'x' */ {0x44,0x28,0x10,0x28,0x44},
-    /* 121 'y' */ {0x0C,0x50,0x50,0x50,0x3C},
-    /* 122 'z' */ {0x44,0x64,0x54,0x4C,0x44},
-
-    /* 123 '{' */ {0x08,0x36,0x41,0x00,0x00},
-    /* 124 '|' */ {0x00,0x00,0x7F,0x00,0x00},
-    /* 125 '}' */ {0x00,0x41,0x36,0x08,0x00},
-    /* 126 '~' */ {0x08,0x04,0x08,0x04,0x00},
-
-    /* 127 DEL */ {0x00,0x00,0x00,0x00,0x00}
-};
-
+extern const Graphics_Font g_sFontFixed6x8;
 
 void Graphics_DrawPixel(uint16_t x, uint16_t y, uint16_t color);
 
@@ -170,9 +201,17 @@ void Graphics_DrawCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color
 
 void Graphics_FillCircle(uint16_t x, uint16_t y, uint16_t radius, uint16_t color);
 
+void Graphics_SetFont(const Graphics_Font *font);
+
 void Graphics_DrawChar(uint16_t x, uint16_t y, char character, uint16_t color);
 
 void Graphics_DrawString(uint16_t x, uint16_t y, const char *string, uint16_t color);
+
+void Graphics_DrawStringCentered(uint16_t x, uint16_t y, const char *string, uint16_t color);
+
+uint16_t Graphics_GetStringWidth(const char *string);
+
+uint8_t Graphics_GetFontHeight(void);
 
 void Graphics_FillScreen(uint16_t color);
 
