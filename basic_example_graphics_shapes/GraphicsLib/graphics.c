@@ -405,3 +405,51 @@ uint8_t Graphics_GetFontHeight(void)
 {
     return currentFont ? currentFont->height : 8;
 }
+
+static uint16_t imagePalette[256];
+
+void Graphics_DrawImage(const Graphics_Image *image, uint16_t x, uint16_t y)
+{
+    const uint8_t *data = image->pPixel;
+    int w = image->xSize, h = image->ySize, bpp = image->bPP & 0x0F, rle = image->bPP >> 4;
+    int x2, y2, row, col, run, stride, i, n = image->numColors > 256 ? 256 : image->numColors;
+    uint32_t c;
+
+    if (x >= 128 || y >= 128 || w == 0 || h == 0) return;
+    x2 = x + w - 1; if (x2 > 127) x2 = 127;
+    y2 = y + h - 1; if (y2 > 127) y2 = 127;
+
+    for (i = 0; i < n; i++)
+    {
+        c = image->pPalette[i];
+        imagePalette[i] = ((c >> 8) & 0xF800) | ((c >> 5) & 0x07E0) | ((c >> 3) & 0x001F);
+    }
+
+    LCD_SetAddressWindow(x, y, x2, y2);
+    LCD_StartWrite();
+
+    if (!rle)
+    {
+        stride = (w * bpp + 7) / 8;
+        for (row = 0; row <= y2 - y; row++, data += stride)
+            for (col = 0; col <= x2 - x; col++)
+                LCD_WritePixel(imagePalette[(data[col * bpp / 8] >> (8 - bpp - col * bpp % 8)) & ((1 << bpp) - 1)]);
+    }
+    else
+    {
+        row = col = 0;
+        while (row <= y2 - y)
+        {
+            if (rle == 8) { run = data[0] + 1; c = data[1]; data += 2; }
+            else if (rle == 7) { run = (data[0] >> 1) + 1; c = data[0] & 0x01; data++; }
+            else { run = (data[0] >> 4) + 1; c = data[0] & 0x0F; data++; }
+            for (; run && row <= y2 - y; run--)
+            {
+                if (col <= x2 - x) LCD_WritePixel(imagePalette[c]);
+                if (++col == w) { col = 0; row++; }
+            }
+        }
+    }
+
+    LCD_EndWrite();
+}

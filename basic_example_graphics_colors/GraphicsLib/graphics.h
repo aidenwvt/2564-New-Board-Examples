@@ -27,6 +27,41 @@ typedef struct Graphics_Font
     const uint8_t *data;
 } Graphics_Font;
 
+#define GRAPHICS_IMAGE_FMT_1BPP_UNCOMP    0x01
+#define GRAPHICS_IMAGE_FMT_2BPP_UNCOMP    0x02
+#define GRAPHICS_IMAGE_FMT_4BPP_UNCOMP    0x04
+#define GRAPHICS_IMAGE_FMT_8BPP_UNCOMP    0x08
+#define GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE4 0x41
+#define GRAPHICS_IMAGE_FMT_2BPP_COMP_RLE4 0x42
+#define GRAPHICS_IMAGE_FMT_4BPP_COMP_RLE4 0x44
+#define GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE7 0x71
+#define GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE8 0x81
+#define GRAPHICS_IMAGE_FMT_2BPP_COMP_RLE8 0x82
+#define GRAPHICS_IMAGE_FMT_4BPP_COMP_RLE8 0x84
+#define GRAPHICS_IMAGE_FMT_8BPP_COMP_RLE8 0x88
+#define IMAGE_FMT_1BPP_UNCOMP             GRAPHICS_IMAGE_FMT_1BPP_UNCOMP
+#define IMAGE_FMT_2BPP_UNCOMP             GRAPHICS_IMAGE_FMT_2BPP_UNCOMP
+#define IMAGE_FMT_4BPP_UNCOMP             GRAPHICS_IMAGE_FMT_4BPP_UNCOMP
+#define IMAGE_FMT_8BPP_UNCOMP             GRAPHICS_IMAGE_FMT_8BPP_UNCOMP
+#define IMAGE_FMT_1BPP_COMP_RLE4          GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE4
+#define IMAGE_FMT_2BPP_COMP_RLE4          GRAPHICS_IMAGE_FMT_2BPP_COMP_RLE4
+#define IMAGE_FMT_4BPP_COMP_RLE4          GRAPHICS_IMAGE_FMT_4BPP_COMP_RLE4
+#define IMAGE_FMT_1BPP_COMP_RLE7          GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE7
+#define IMAGE_FMT_1BPP_COMP_RLE8          GRAPHICS_IMAGE_FMT_1BPP_COMP_RLE8
+#define IMAGE_FMT_2BPP_COMP_RLE8          GRAPHICS_IMAGE_FMT_2BPP_COMP_RLE8
+#define IMAGE_FMT_4BPP_COMP_RLE8          GRAPHICS_IMAGE_FMT_4BPP_COMP_RLE8
+#define IMAGE_FMT_8BPP_COMP_RLE8          GRAPHICS_IMAGE_FMT_8BPP_COMP_RLE8
+
+typedef struct Graphics_Image
+{
+    uint8_t bPP;
+    uint16_t xSize;
+    uint16_t ySize;
+    uint16_t numColors;
+    const uint32_t *pPalette;
+    const uint8_t *pPixel;
+} Graphics_Image;
+
 extern const Graphics_Font g_sFontCm12;
 extern const Graphics_Font g_sFontCm12b;
 extern const Graphics_Font g_sFontCm12i;
@@ -212,6 +247,8 @@ void Graphics_DrawStringCentered(uint16_t x, uint16_t y, const char *string, uin
 uint16_t Graphics_GetStringWidth(const char *string);
 
 uint8_t Graphics_GetFontHeight(void);
+
+void Graphics_DrawImage(const Graphics_Image *image, uint16_t x, uint16_t y);
 
 void Graphics_FillScreen(uint16_t color);
 
